@@ -1,6 +1,6 @@
 # Examples - bonebroth
 
-`BoneBroth version 1.0.0-beta3-SNAPSHOT
+by `BoneBroth version 1.0.0-beta3 [build #12 on 2017-10-01T05:01:47Z]
 `
 
 ## BoneBroth extensions
@@ -16,7 +16,7 @@ $item.id.pascal, $item.type, $item.name, $item.value
 #end
 
 # Context directives in CSV
-@className: className
+@className: $className
 @package: $package
 @classDescription: $classDescription
 @import:
@@ -74,7 +74,7 @@ DummyField, String, dummy field, DEFAULT
 FailedCount, int, number of failed count, 0
 
 # Context directives in CSV
-@className: className
+@className: BoneBrothExtensions
 @package: bonebroth
 @classDescription: Examples of BoneBroth extensions
 @import:
@@ -83,7 +83,7 @@ FailedCount, int, number of failed count, 0
 @defaultValue: $defaultValue 
 
 # Getting messages from i18n built-in resources
-message( "w.0", "test" ) => warning: test
+message( "w.0", "test" ) => 警告: test
 message( ".productName" ) => BoneBroth
 
 # RichValue
@@ -171,7 +171,7 @@ public enum FaceCard {
 create table $className.toUpperCase() (
 #foreach( $item in $items )
   #if( $item.value.empty )#set( $defaultDef = "" )#else#set( $defaultDef = "default " + $item.value )#end
-  #format( "  %-12s" $item.id.upper ) #format( "%-20s" $item.type ) #format( "%-25s" $defaultDef ), -- $item.name
+  #format( "  %-12s" $item.id.snake ) #format( "%-20s" $item.type ) #format( "%-25s" $defaultDef ), -- $item.name
 #end
   primary key(id)
 )
@@ -181,10 +181,10 @@ create table $className.toUpperCase() (
 
 ```
 @className,table1
-id,bigint,ID,
-column_1,varchar(64),Column 1,""
-created_at,timestamp not null,Created at,current_timestamp
-updated_at,timestamp not null,Updated at,current_timestamp
+ID,bigint,ID,
+COLUMN_1,varchar(64),Column 1,""
+CREATED_AT,timestamp not null,Created at,current_timestamp
+UPDATED_AT,timestamp not null,Updated at,current_timestamp
 
 ```
 
@@ -192,10 +192,10 @@ updated_at,timestamp not null,Updated at,current_timestamp
 
 ```
 create table TABLE1 (
-  ID           bigint                                        , -- ID
-  COLUMN_1     varchar(64)                                   , -- Column 1
-  CREATED_AT   timestamp not null   default current_timestamp, -- Created at
-  UPDATED_AT   timestamp not null   default current_timestamp, -- Updated at
+  id           bigint                                        , -- ID
+  column_1     varchar(64)                                   , -- Column 1
+  created_at   timestamp not null   default current_timestamp, -- Created at
+  updated_at   timestamp not null   default current_timestamp, -- Updated at
   primary key(id)
 )
 
