@@ -1,6 +1,6 @@
 # Examples - bonebroth
 
-by `BoneBroth version 1.0.0-beta3 [build #12 on 2017-10-01T05:01:47Z]
+by `BoneBroth version 1.1.0 [build #25 on 2018-02-02T11:20:38Z]
 `
 
 ## BoneBroth extensions
@@ -44,6 +44,11 @@ $v.lower $v.toLowerCase() # lower case
 #set( $list = $util.enrich("a,b|c") )## list delimiter: "," or "|"
 #foreach( $x in $list.list() )[$x.upper]#end #rich values
 
+
+# Special Variables
+\$generator: $generator ## info for BoneBroth
+
+$util.getNow().format("yyyyMMdd")
 ```
 
  * `input.csv`
@@ -83,7 +88,7 @@ FailedCount, int, number of failed count, 0
 @defaultValue: $defaultValue 
 
 # Getting messages from i18n built-in resources
-message( "w.0", "test" ) => 警告: test
+message( "w.0", "test" ) => warning: test
 message( ".productName" ) => BoneBroth
 
 # RichValue
@@ -97,13 +102,70 @@ three_words_identifier three_words_identifier # lower case
 [A][B][C] #rich values
 
 
+# Special Variables
+$generator: BoneBroth version 1.1.0 [build #25 on 2018-02-02T11:20:38Z] 
+$util.getNow().format("yyyyMMdd")
+
+```
+## YAML
+
+ * `input.vm`
+
+```
+## initialize
+#foreach( $field in $fields )#set( $field.id = $util.enrich($field.id) )#end
+class.name: $class.name
+class.package: $class.package
+class.description: $class.description
+
+#foreach( $field in $fields )
+# $field.name
+id: $field.id
+var name: $field.id.camel
+type: $field.type
+#end
+```
+
+ * `input.yml`
+
+```
+class:
+  name: "Example"
+  package: "bonebroth"
+  description: "Example of BoneBroth with YAML"
+
+fields:
+  - id: "EXAMPLE_MESSAGE"
+    type: "String"
+    name: "example message"
+  - id: "VALUE_NUMBER"
+    type: "int"
+    name: "a number of value"
+
+```
+
+ * `output`
+
+```
+class.name: Example
+class.package: bonebroth
+class.description: Example of BoneBroth with YAML
+
+# example message
+id: EXAMPLE_MESSAGE
+var name: exampleMessage
+type: String
+# a number of value
+id: VALUE_NUMBER
+var name: valueNumber
+type: int
+
 ```
 ## Java Enum class
 
  * `input.vm`
 
 ```
-#macro( comma $size $count )#if( $size > $count ), #end#end
 package $package;
 
 /**
@@ -111,7 +173,7 @@ package $package;
  */
 public enum $className {
 
-    #**##foreach( $item in $items )${item.id.pascal}($item.value)#comma( $items.size() $foreach.count )#end;
+    #**##foreach( $item in $items )${item.id.pascal}($item.value)#if( $foreach.hasNext ), #end#end;
 
     private final int number;
 
